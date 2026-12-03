@@ -9,13 +9,15 @@ export function NotificationEmail({ title, body, ctaUrl, ctaLabel }: BaseProps) 
     <Html>
       <Head />
       <Preview>{title}</Preview>
-      <Body style={{ fontFamily: 'Arial, sans-serif', background: '#f6f7f9', padding: 24 }}>
-        <Container style={{ background: '#fff', padding: 24, borderRadius: 8, maxWidth: 520 }}>
-          <Heading as="h2" style={{ margin: '0 0 12px' }}>{title}</Heading>
+      <Body style={{ fontFamily: 'Arial, sans-serif', background: '#f1e7cf', color: '#3b281f', padding: 24 }}>
+        <Container style={{ background: '#fbf6ea', padding: 24, borderRadius: 8, maxWidth: 520, borderTop: '4px solid #7a4a39' }}>
+          {/* Text wordmark: many mail clients strip SVG, so the logo stays text with a caramel rule. */}
+          <Text style={{ margin: '0 0 16px', paddingBottom: 10, borderBottom: '2px solid #b0821a', fontSize: 16, fontWeight: 'bold', color: '#3b281f', letterSpacing: '-0.2px' }}>sankaalp</Text>
+          <Heading as="h2" style={{ margin: '0 0 12px', color: '#3b281f' }}>{title}</Heading>
           <Text style={{ fontSize: 15, lineHeight: '22px' }}>{body}</Text>
-          {ctaUrl ? <Button href={ctaUrl} style={{ background: '#1d4ed8', color: '#fff', padding: '10px 18px', borderRadius: 6 }}>{ctaLabel ?? 'Open'}</Button> : null}
-          <Hr />
-          <Text style={{ fontSize: 12, color: '#6b7280' }}>
+          {ctaUrl ? <Button href={ctaUrl} style={{ background: '#9a5f4a', color: '#fff', padding: '10px 18px', borderRadius: 6 }}>{ctaLabel ?? 'Open'}</Button> : null}
+          <Hr style={{ borderColor: '#dccaa6' }} />
+          <Text style={{ fontSize: 12, color: '#6b5143' }}>
             Institute mock rank: not an official entrance exam rank. You can change notification preferences in the app.
           </Text>
         </Container>

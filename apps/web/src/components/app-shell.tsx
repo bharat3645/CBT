@@ -67,7 +67,7 @@ export function AppShell({ role, children }: { role: RoleSlug; children: React.R
                 <Link href={`/${role}`} className="flex items-center gap-2 text-sidebar-foreground">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={logo} alt="" className="size-7 rounded-md bg-card object-contain" />
-                  <span className="font-semibold">PrepDesk</span>
+                  <span className="font-semibold">Sankaalp</span>
                 </Link>
               ) : (
                 <Wordmark href={`/${role}`} tone="board" className="text-sidebar-foreground" />

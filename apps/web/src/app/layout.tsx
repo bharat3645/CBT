@@ -11,7 +11,7 @@ const serif = Fraunces({ subsets: ["latin"], weight: ["600", "700", "800"], vari
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "PrepDesk | CBT exam prep for institutes", template: "%s | PrepDesk" },
+  title: { default: "Sankaalp | CBT exam prep for institutes", template: "%s | Sankaalp" },
   description: "Computer-based tests, paper conversion and analytics for coaching institutes.",
 };
 

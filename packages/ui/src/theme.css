@@ -2,7 +2,7 @@
  * hero: n/a (app) · nav: board sidebar · footer: n/a · imagery: the product · signature: question papers and report cards as cotton stationery, the settled state pressed in coral
  * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H3 E4 S4 R4 V3 · weakest: V, in-app screens stay dense tables so the stationery is carried by surfaces and the pressed state rather than imagery */
-/* PrepDesk theme tokens (Coral). Warm paper, cotton cards, one ink board for the sidebar, coral spent on settled state and focus.
+/* Sankaalp theme tokens (Coral). Warm paper, cotton cards, one ink board for the sidebar, coral spent on settled state and focus.
  * Every colour, face and shadow in the app comes from these tokens; components never use literals. */
 @theme inline {
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;

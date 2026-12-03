@@ -4,6 +4,10 @@ const esc = (s: unknown) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 const fmtTime = (sec: number) => `${Math.floor(sec / 60)}m ${sec % 60}s`;
 
+/** The Sankaalp mark in clay and cream, inlined so the PDF needs no external assets. */
+const FOCUS_MARK_SVG =
+  '<svg width="22" height="22" viewBox="12 12 96 96" aria-hidden="true"><circle cx="60" cy="60" r="48" fill="#A86B53"/><circle cx="60" cy="70" r="32" fill="#7A4A39"/><circle cx="60" cy="80" r="16" fill="#F3DFB4"/><circle cx="60" cy="80" r="5" fill="#7A4A39"/></svg>';
+
 /** Server-side report (SRS 10.4). All dynamic text is escaped. Print-friendly, no external assets. */
 export function renderReportHtml(r: ResultView, opts: { studentName?: string; instituteName?: string; testName?: string } = {}): string {
   const pct = r.maxScore ? Math.round((r.score / r.maxScore) * 1000) / 10 : 0;
@@ -14,13 +18,15 @@ export function renderReportHtml(r: ResultView, opts: { studentName?: string; in
   const history = r.previousTests.map((p) => `<tr><td>${esc(p.title ?? p.testId)}</td><td>${esc(p.at.slice(0, 10))}</td><td>${p.scorePct}%</td></tr>`).join('');
   const recs = r.recommendations.map((x) => `<li><b>${esc(x.topicName)}</b>: ${esc(x.reason)}<br><i>${esc(x.next)}</i></li>`).join('');
   return `<!doctype html><html><head><meta charset="utf-8"><title>Result report</title><style>
-body{font-family:Arial,Helvetica,sans-serif;color:#111;margin:32px;font-size:13px}
-h1{font-size:20px;margin:0}h2{font-size:15px;margin:22px 0 6px;border-bottom:1px solid #ddd;padding-bottom:3px}
-.muted{color:#666}.kpis{display:flex;gap:12px;margin:14px 0}.kpi{flex:1;border:1px solid #ddd;border-radius:6px;padding:10px}
-.kpi b{display:block;font-size:20px}table{width:100%;border-collapse:collapse}td,th{padding:5px 6px;border-bottom:1px solid #eee;text-align:left}
-.bar{background:#eee;height:8px;border-radius:4px;width:140px}.bar span{display:block;height:8px;background:#1d4ed8;border-radius:4px}
-.note{margin-top:24px;font-size:11px;color:#666}
+body{font-family:Arial,Helvetica,sans-serif;color:#3b281f;margin:32px;font-size:13px}
+.brand{display:flex;align-items:center;gap:8px;padding-bottom:12px;margin-bottom:18px;border-bottom:2px solid #b0821a;font-weight:bold;font-size:15px;letter-spacing:-0.2px;color:#3b281f}
+h1{font-size:20px;margin:0}h2{font-size:15px;margin:22px 0 6px;border-bottom:1px solid #dccaa6;padding-bottom:3px;color:#3b281f}
+.muted{color:#6b5143}.kpis{display:flex;gap:12px;margin:14px 0}.kpi{flex:1;border:1px solid #dccaa6;border-radius:6px;padding:10px}
+.kpi b{display:block;font-size:20px;color:#3b281f}table{width:100%;border-collapse:collapse}td,th{padding:5px 6px;border-bottom:1px solid #ece0c4;text-align:left}
+.bar{background:#e9dcc0;height:8px;border-radius:4px;width:140px}.bar span{display:block;height:8px;background:#9a5f4a;border-radius:4px}
+.note{margin-top:24px;font-size:11px;color:#6b5143}
 </style></head><body>
+<div class="brand">${FOCUS_MARK_SVG}Sankaalp</div>
 <h1>${esc(opts.testName ?? r.testTitle ?? 'Test result')}</h1>
 <div class="muted">${esc(opts.studentName ?? '')} ${opts.instituteName ? '&middot; ' + esc(opts.instituteName) : ''} &middot; Result v${r.version} (answer key v${r.keyVersion})</div>
 <div class="kpis">

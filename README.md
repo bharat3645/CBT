@@ -1,4 +1,4 @@
-# PrepDesk CBT
+# Sankaalp CBT
 
 A multi-tenant computer-based-test (CBT) platform for entrance-exam coaching institutes.
 Teachers upload a Word/PDF question paper, review the auto-segmented questions, publish a timed test to batches,
