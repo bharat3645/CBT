@@ -169,4 +169,7 @@ export const NOT_TENANT_DATA = new Set<string>([
   "POST /api/v1/institutes/:id/suspend",
   "POST /api/v1/institutes/:id/reactivate",
   "POST /api/v1/institutes/:id/deactivate",
+  "POST /api/v1/enquiries", // public contact form
+  "GET /api/v1/enquiries",
+  "PATCH /api/v1/enquiries/:id",
 ]);

@@ -148,12 +148,14 @@ export function NoteCard({ className = "", style }: { className?: string; style?
 }
 
 /** The scene used by the landing hero and the sign-in page. */
-export function PaperDesk({ className = "", withNote = true }: { className?: string; withNote?: boolean }) {
+/** `animated`: the three sheets drift gently (landing hero only; off for reduced motion). */
+export function PaperDesk({ className = "", withNote = true, animated = false }: { className?: string; withNote?: boolean; animated?: boolean }) {
+  const d = (n: string) => (animated ? ` drift ${n}` : "");
   return (
     <Desk className={className}>
-      <QuestionSheet className="w-[22.5em]" style={{ left: "3%", top: "5%", rotate: "-2.5deg" }} />
-      <ResultSheet className="w-[20em]" style={{ right: "3%", top: "14%", rotate: "2.2deg" }} />
-      {withNote && <NoteCard className="w-[18em]" style={{ left: "24%", bottom: "3%", rotate: "-1.2deg" }} />}
+      <QuestionSheet className={`w-[22.5em]${d("")}`} style={{ left: "3%", top: "5%", rotate: "-2.5deg" }} />
+      <ResultSheet className={`w-[20em]${d("drift-2")}`} style={{ right: "3%", top: "14%", rotate: "2.2deg" }} />
+      {withNote && <NoteCard className={`w-[18em]${d("drift-3")}`} style={{ left: "24%", bottom: "3%", rotate: "-1.2deg" }} />}
     </Desk>
   );
 }

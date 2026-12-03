@@ -1,6 +1,6 @@
 import {
   LayoutDashboard, GraduationCap, BookOpen, Library, FileText, ClipboardList, BarChart3, Flag, Users, UserRound, Baby,
-  LineChart, Settings, Building2, Shield, Upload, CalendarCheck, Sun, Layers, Target, Home, Dumbbell, ListChecks, MessageSquare, Plus, PlayCircle, UserPlus,
+  LineChart, Settings, Building2, Shield, Inbox, Upload, CalendarCheck, Sun, Layers, Target, Home, Dumbbell, ListChecks, MessageSquare, Plus, PlayCircle, UserPlus,
 } from "lucide-react";
 import type { NavGroup, NavItem } from "@cbt/ui";
 import type { DashboardBadges } from "@cbt/contracts/dashboard";
@@ -35,6 +35,7 @@ export const navByRole: Record<RoleSlug, RoleNav> = {
         items: [
           { title: "Overview", href: "/superadmin", icon: Shield },
           { title: "Institutes", href: "/superadmin/institutes", icon: Building2 },
+          { title: "Enquiries", href: "/superadmin/enquiries", icon: Inbox },
         ],
       },
     ],

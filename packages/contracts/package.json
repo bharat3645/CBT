@@ -12,7 +12,8 @@
     "./questions": "./src/questions.ts",
     "./syllabus": "./src/syllabus.ts",
     "./ingestion": "./src/ingestion.ts",
-    "./dashboard": "./src/dashboard.ts"
+    "./dashboard": "./src/dashboard.ts",
+    "./enquiries": "./src/enquiries.ts"
   },
   "scripts": { "test": "vitest run", "typecheck": "tsc --noEmit" },
   "dependencies": { "zod": "^3.23.8" },

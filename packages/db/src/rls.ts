@@ -111,6 +111,14 @@ const STATEMENTS: string[] = [
      DROP POLICY IF EXISTS tenant_read ON public.audit_log;
      CREATE POLICY tenant_read ON public.audit_log FOR SELECT
        USING (app_is_super() OR (institute_id IS NOT NULL AND institute_id = app_institute_id()));
+
+     -- landing-page enquiries are platform data: only the platform owner reads or updates them.
+     -- Public submissions are written by the API's system connection, which bypasses RLS.
+     IF to_regclass('public.enquiries') IS NOT NULL THEN
+       ALTER TABLE public.enquiries ENABLE ROW LEVEL SECURITY;
+       DROP POLICY IF EXISTS platform_only ON public.enquiries;
+       CREATE POLICY platform_only ON public.enquiries FOR ALL USING (app_is_super()) WITH CHECK (app_is_super());
+     END IF;
    END $$`,
 
   // --- audit --------------------------------------------------------------

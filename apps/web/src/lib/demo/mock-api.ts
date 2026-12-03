@@ -131,9 +131,13 @@ export async function handle(realFetch: typeof fetch, method: string, url: URL, 
     const u = snap.roles[role]?.["GET /api/v1/auth/get-session"]?.body?.user;
     return json({ userId: u?.id, name: u?.name, email: u?.email, role: role === "admin" ? "institute_admin" : role });
   }
-  if (!role && path !== "/health" && !(path === "/institutes" && method === "POST")) return json({ message: "Unauthorized" }, 401);
+  const isPublicPost = method === "POST" && (path === "/institutes" || path === "/enquiries");
+  if (!role && path !== "/health" && !isPublicPost) return json({ message: "Unauthorized" }, 401);
   if (path === "/health") return json({ ok: true });
   if (path === "/institutes" && method === "POST") return json({ id: "demo", status: "pending" }, 201);
+  /* the demo has no server: the contact form is accepted but nothing is sent (the form says so) */
+  if (path === "/enquiries" && method === "POST") return json({ ok: true, demo: true }, 202);
+  if (path === "/enquiries" && method === "GET") return json([]);
 
   const st = state();
   const stu: Record<string, Entry> = snap.roles.student ?? {};

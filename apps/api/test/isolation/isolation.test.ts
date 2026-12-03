@@ -192,6 +192,8 @@ describe("API layer: every endpoint as Institute B against Institute A's real da
     expect((await api.get("/api/v1/institutes")).status).toBe(403);
     expect((await api.post(`/api/v1/institutes/${A.institute.id}/approve`)).status).toBe(403);
     expect((await api.post(`/api/v1/institutes/${A.institute.id}/suspend`)).status).toBe(403);
+    expect((await api.get("/api/v1/enquiries")).status).toBe(403);
+    expect((await api.patch("/api/v1/enquiries/00000000-0000-4000-8000-000000000000", { status: "archived" })).status).toBe(403);
   });
 
   it("coverage: every registered route has an isolation case (or is declared non-tenant)", () => {

@@ -1,3 +1,84 @@
 @import "tailwindcss";
 @import "@cbt/ui/theme.css";
 @source "../../../../packages/ui/src";
+
+/* ---------- landing page motion ----------
+ * Everything here is progressive: content is fully visible at rest, browsers without scroll-driven animations simply
+ * show it, and people who ask for reduced motion get none of it. Transform and opacity only. */
+html:has(.landing) {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.landing) { scroll-behavior: auto; }
+}
+
+/* hero: the headline block rises in on load, the paper cards drift gently */
+@keyframes landing-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes landing-drift { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .landing-intro > * { animation: landing-rise 700ms var(--ease-out) backwards; }
+  .landing-intro > *:nth-child(2) { animation-delay: 90ms; }
+  .landing-intro > *:nth-child(3) { animation-delay: 180ms; }
+  .landing-intro > *:nth-child(4) { animation-delay: 270ms; }
+  .landing-desk { animation: landing-rise 900ms var(--ease-out) 150ms backwards; }
+  .drift { animation: landing-drift 7s ease-in-out infinite; }
+  .drift-2 { animation-duration: 8.5s; animation-delay: -2s; }
+  .drift-3 { animation-duration: 9.5s; animation-delay: -4s; }
+}
+
+/* scroll: sections and cards fade up as they enter; a thin progress bar and a header shadow follow the scroll */
+@keyframes landing-reveal { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
+@keyframes landing-zoom { from { opacity: 0.4; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes landing-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes landing-header { from { box-shadow: none; } to { box-shadow: 0 8px 24px -16px oklch(var(--shade) / 0.35); } }
+
+.scroll-progress { display: none; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: landing-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    .reveal-stagger > * { animation: landing-reveal linear backwards; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    .reveal-stagger > *:nth-child(3n + 2) { animation-range: entry 8% entry 68%; }
+    .reveal-stagger > *:nth-child(3n + 3) { animation-range: entry 16% entry 76%; }
+    .reveal-zoom { animation: landing-zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    .scroll-progress {
+      display: block; position: fixed; inset: 0 0 auto; z-index: 50; height: 3px; transform-origin: 0 50%;
+      background: var(--primary); animation: landing-progress linear both; animation-timeline: scroll(root);
+    }
+    .landing-header { animation: landing-header linear both; animation-timeline: scroll(root); animation-range: 0 120px; }
+  }
+}
+
+/* ---------- landing page: richer scroll choreography (same guards as above) ---------- */
+@keyframes landing-from-left { from { opacity: 0; transform: translateX(-72px) rotate(-6deg); } to { opacity: 1; transform: none; } }
+@keyframes landing-from-right { from { opacity: 0; transform: translateX(72px); } to { opacity: 1; transform: none; } }
+@keyframes landing-title { from { clip-path: inset(0 0 100% 0); transform: translateY(24px); } to { clip-path: inset(0 0 -10% 0); transform: none; } }
+@keyframes landing-tilt { from { opacity: 0.3; transform: perspective(1200px) rotateX(18deg) scale(0.92); } to { opacity: 1; transform: none; } }
+@keyframes landing-pop { 0% { opacity: 0; transform: scale(0.4) rotate(-14deg); } 70% { opacity: 1; transform: scale(1.08) rotate(3deg); } 100% { opacity: 1; transform: none; } }
+@keyframes landing-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes landing-hero-out { to { opacity: 0.15; transform: translateY(-60px); } }
+@keyframes landing-desk-out { to { transform: translateY(-110px) scale(0.97); } }
+@keyframes landing-slide { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* section headings wipe up into place */
+    .reveal-title { animation: landing-title linear both; animation-timeline: view(); animation-range: entry 10% cover 32%; }
+    /* founder photo swings in from the left, her letter slides in from the right */
+    .reveal-left { animation: landing-from-left linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+    .reveal-right { animation: landing-from-right linear both; animation-timeline: view(); animation-range: entry 5% cover 42%; }
+    /* product screenshots tilt up flat as they arrive */
+    .reveal-tilt { animation: landing-tilt linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    /* step numbers, feature icons and the quote mark pop */
+    .pop, .quote-pop { animation: landing-pop linear both; animation-timeline: view(); animation-range: entry 20% cover 35%; }
+    /* the line joining the three steps draws itself */
+    .step-line { transform-origin: 0 50%; animation: landing-line linear both; animation-timeline: view(); animation-range: entry 30% cover 50%; }
+    /* rows slide in one after another (security list, FAQ) */
+    .reveal-slide > * { animation: landing-slide linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    .reveal-slide > *:nth-child(2) { animation-range: entry 6% entry 76%; }
+    .reveal-slide > *:nth-child(3) { animation-range: entry 12% entry 82%; }
+    .reveal-slide > *:nth-child(n + 4) { animation-range: entry 18% entry 88%; }
+    /* hero parallax: copy drifts up and fades, the paper desk lifts more slowly as you scroll away */
+    .hero-out { animation: landing-hero-out linear both; animation-timeline: scroll(root); animation-range: 0 640px; }
+    .desk-out { animation: landing-desk-out linear both; animation-timeline: scroll(root); animation-range: 0 900px; }
+  }
+}
