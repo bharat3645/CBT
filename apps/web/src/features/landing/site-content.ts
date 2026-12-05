@@ -90,10 +90,10 @@ export const vision = {
 
 export const founders: Founder[] = [
   {
-    name: "Aayushi Thuteja",
+    name: "Aayushi Thutheja",
     role: "Founder",
     photo: "/team/founder-1.webp",
-    photoAlt: "Aayushi Thuteja, founder of Sankaalp",
+    photoAlt: "Aayushi Thutheja, founder of Sankaalp",
     note: "Building real exam practice for every coaching institute.",
   },
 ];
@@ -105,7 +105,7 @@ export const founderMessage = {
     "Students give up months of evenings for a few hours in an exam hall, yet many walk in without ever sitting a test that feels like the real one.",
     "I started Sankaalp so every coaching institute can give its students that practice, with an honest result the same day. A sankalp is a promise you make to yourself. Our work is to help you keep it.",
   ],
-  signOff: "Aayushi Thuteja",
+  signOff: "Aayushi Thutheja",
   signOffRole: "Founder, Sankaalp",
 };
 
@@ -143,8 +143,8 @@ export const faqs = [
 export const contact = {
   title: "Talk to us.",
   body: "Run a coaching institute and want to try Sankaalp with your own batches? Tell us about your students and exams, and we will set up a pilot.",
-  email: "[hello@sankaalp.in]",
-  phone: "[+91 00000 00000]",
+  email: "aayushithutheja@sankaalp.in",
+  phone: "+91 93712 76111",
   /** Digits only, with country code, for the wa.me link. Leave empty to hide WhatsApp. */
   whatsapp: "",
   city: "[City, India]",
