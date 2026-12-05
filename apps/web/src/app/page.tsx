@@ -1,11 +1,14 @@
 import Link from "next/link";
-import { BookOpen, CalendarCheck, ChevronDown, Clock, FileText, Mail, MapPin, MessageSquareText, Phone, Target, Trophy } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarCheck, ChevronDown, CircleCheck, Clock, FileText, Mail, MapPin, MessageSquareText, Phone, ShieldCheck, Sparkles, Target, Trophy, Upload, ListChecks, BarChart3 } from "lucide-react";
 import { Button } from "@cbt/ui";
 import { IS_DEMO } from "@/lib/demo/flag";
-import { PaperDesk, Wordmark } from "@/components/stationery";
+import { Wordmark } from "@/components/stationery";
+import { ProductShowcase } from "@/components/product-showcase";
 import { RoleSwitcher } from "@/features/landing/role-switcher";
 import { ContactForm } from "@/features/landing/contact-form";
-import { contact, examPatterns, faqs, features, founderMessage, founders, steps, vision } from "@/features/landing/site-content";
+import { LandingHeader } from "@/features/landing/landing-header";
+import { WorkflowGraph } from "@/features/landing/workflow-graph";
+import { contact, faqs, features, founderMessage, founders, steps, vision } from "@/features/landing/site-content";
 
 const primary = IS_DEMO ? { href: "/login", label: "Try the live demo" } : { href: "/signup", label: "Start your institute" };
 
@@ -13,6 +16,23 @@ const primary = IS_DEMO ? { href: "/login", label: "Try the live demo" } : { hre
 const isPlaceholder = (v: string) => v.startsWith("[");
 
 const featureIcons = { trophy: Trophy, file: FileText, calendar: CalendarCheck, message: MessageSquareText, target: Target, book: BookOpen } as const;
+
+const heroPoints = ["No installs for students", "Autosaves offline", "Results the same day"];
+
+const facts = [
+  ["+4 / −1", "NTA-style marking built in"],
+  ["3", "Exam patterns as presets"],
+  ["5-state", "Question palette, like the real exam"],
+  ["4 roles", "Admin, teacher, student, parent"],
+] as const;
+
+const tickerItems = [
+  "NTA-style +4 / −1 marking", "Server-run timer", "Offline autosave", "Strict full-screen mode", "Word and PDF import",
+  "Ranks and percentiles", "PDF result reports", "Parent alerts", "Attendance", "Teacher feedback",
+  "Practice by topic", "Syllabus tracking", "Row-level security", "Insert-only audit log",
+];
+
+const stepIcons = [Upload, ListChecks, BarChart3];
 
 const examFacts = [
   ["Server timer", "The clock lives on the server, so a refresh or a second tab cannot buy time."],
@@ -27,6 +47,7 @@ const sealed = [
 ];
 
 const navLinks = [
+  ["#platform", "Platform"],
   ["#how-it-works", "How it works"],
   ["#features", "Features"],
   ["#team", "Team"],
@@ -34,84 +55,141 @@ const navLinks = [
   ["#contact", "Contact"],
 ] as const;
 
+/** Window chrome above a product screenshot. */
+function BrowserBar() {
+  return (
+    <div aria-hidden className="flex items-center gap-1.5 border-b border-border bg-muted/70 px-4 py-2.5">
+      <span className="size-2.5 rounded-full bg-[#e0a090]" />
+      <span className="size-2.5 rounded-full bg-[#e8c98a]" />
+      <span className="size-2.5 rounded-full bg-[#a9c49a]" />
+    </div>
+  );
+}
+
 /** Small uppercase label above a section title. */
 function Eyebrow({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <p className={`text-sm font-semibold uppercase tracking-[0.08em] text-muted-foreground ${className}`}>{children}</p>;
+  return <p className={`text-sm font-bold uppercase tracking-[0.1em] text-primary ${className}`}>{children}</p>;
 }
 
 /** Public landing page. Server component; only the role switcher is interactive (the FAQ uses native <details>). */
 export default function Landing() {
   const founder = founders[0];
   return (
-    <div className="landing min-h-screen bg-background text-foreground">
+    <div className="landing min-h-screen text-foreground">
       <div className="scroll-progress" aria-hidden />
-      <header className="landing-header sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
-        <div className="wrap flex h-16 items-center justify-between gap-4">
-          <Wordmark />
-          <nav aria-label="Sections" className="hidden items-center gap-1 lg:flex">
-            {navLinks.map(([href, label]) => (
-              <Button key={href} variant="ghost" asChild>
-                <a href={href}>{label}</a>
-              </Button>
-            ))}
-          </nav>
-          <div className="flex items-center gap-2">
-            <Button variant="ghost" asChild>
-              <Link href="/login">Log in</Link>
-            </Button>
-            <Button asChild>
-              <Link href={primary.href}>{IS_DEMO ? "Try the demo" : "Get started"}</Link>
-            </Button>
-          </div>
-        </div>
-      </header>
+      <LandingHeader links={navLinks} cta={{ href: primary.href, label: IS_DEMO ? "Try the demo" : "Get started" }} />
 
       <main>
         {/* Hero */}
-        <section className="wrap grid items-center gap-12 pb-20 pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-10 lg:pb-28 lg:pt-20">
-          <div className="hero-out">
-          <div className="landing-intro">
-            <h1 className="display max-w-[11ch]">Paper in. Ranks out.</h1>
-            <p className="lead mt-6 max-w-[34ch] text-muted-foreground">
-              Sankaalp turns your question paper into a timed online test, then delivers scores, ranks and reports to students and parents.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button size="lg" asChild>
-                <Link href={primary.href}>{primary.label}</Link>
-              </Button>
-              <Button size="lg" variant="outline" asChild>
-                <a href="#contact">Book a pilot</a>
-              </Button>
+        <section className="hero-bg relative overflow-hidden">
+          <div aria-hidden className="hero-sweep" />
+          <div aria-hidden className="hero-sweep hero-sweep-2" />
+          <div aria-hidden className="dot-grid pointer-events-none absolute inset-0" />
+          <div className="wrap relative grid items-center gap-14 pb-16 pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-10 lg:pb-24 lg:pt-20">
+            <div className="hero-out">
+              <div className="landing-intro">
+                <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 py-1 pl-1 pr-3 text-sm font-semibold text-muted-foreground backdrop-blur">
+                  <span className="rounded-full bg-primary px-2 py-0.5 text-xs text-primary-foreground">New</span>
+                  Built for JEE, NEET and university entrance prep
+                </p>
+                <h1 className="display mt-6 max-w-[11ch]">
+                  Paper in. <span className="text-clay">Ranks out.</span>
+                </h1>
+                <p className="lead mt-6 max-w-[36ch] text-muted-foreground">
+                  Sankaalp turns your question paper into a timed online test, then delivers scores, ranks and reports to students and parents.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Button size="lg" asChild>
+                    <Link href={primary.href}>
+                      {primary.label} <ArrowRight aria-hidden className="size-4" />
+                    </Link>
+                  </Button>
+                  <Button size="lg" variant="outline" asChild>
+                    <a href="#contact">Book a pilot</a>
+                  </Button>
+                </div>
+                <ul aria-label="Highlights" className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-muted-foreground">
+                  {heroPoints.map((p) => (
+                    <li key={p} className="flex items-center gap-2">
+                      <CircleCheck aria-hidden className="size-4 text-primary" />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-            <ul aria-label="Exam patterns" className="mt-8 flex flex-wrap gap-2">
-              {examPatterns.map((p) => (
-                <li key={p} className="rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-muted-foreground">
-                  {p}
-                </li>
+            <div className="desk-out">
+              <ProductShowcase animated className="landing-desk" />
+            </div>
+          </div>
+
+          {/* Facts strip */}
+          <div className="wrap relative pb-16 lg:pb-20">
+            <dl className="reveal-stagger surface grid grid-cols-2 divide-border lg:grid-cols-4 lg:divide-x">
+              {facts.map(([v, l]) => (
+                <div key={l} className="px-6 py-6 text-center">
+                  <dt className="sr-only">{l}</dt>
+                  <dd>
+                    <span className="stat-value block text-3xl text-primary lg:text-4xl">{v}</span>
+                    <span className="mt-1 block text-sm text-muted-foreground">{l}</span>
+                  </dd>
+                </div>
               ))}
-            </ul>
+            </dl>
           </div>
+        </section>
+
+        {/* Capability ticker */}
+        <div className="ticker overflow-hidden border-y border-border bg-card/40 py-4" aria-label="Capabilities">
+          <ul className="ticker-track">
+            {[...tickerItems, ...tickerItems].map((t, i) => (
+              <li key={i} aria-hidden={i >= tickerItems.length} className="flex shrink-0 items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-sm font-semibold">
+                <Sparkles aria-hidden className="size-3.5 text-primary" />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Platform workflow */}
+        <section id="platform" aria-labelledby="platform-title" className="wrap scroll-mt-24 py-20 lg:py-28">
+          <div className="reveal grid items-end gap-6 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-14">
+            <div>
+              <Eyebrow>The platform</Eyebrow>
+              <h2 id="platform-title" className="reveal-title section-title mt-3 max-w-[18ch]">One flow, from paper to parent.</h2>
+            </div>
+            <p className="max-w-[44ch] text-lg text-muted-foreground lg:pb-2">
+              Three lanes run on their own. You upload a paper and approve it; everything after that happens without a spreadsheet.
+            </p>
           </div>
-          <div className="desk-out">
-            <PaperDesk animated className="landing-desk shadow-[var(--edge-stock)]" />
+          <div className="reveal mt-12 lg:mt-16">
+            <WorkflowGraph />
           </div>
         </section>
 
         {/* How it works */}
-        <section id="how-it-works" aria-labelledby="how-title" className="scroll-mt-20 border-y border-border bg-muted/60">
+        <section id="how-it-works" aria-labelledby="how-title" className="scroll-mt-20 border-y border-border bg-card/40">
           <div className="wrap py-20 lg:py-28">
             <div className="reveal">
               <Eyebrow>How it works</Eyebrow>
               <h2 id="how-title" className="reveal-title section-title mt-3 max-w-[20ch]">From paper to ranked results in three steps.</h2>
             </div>
             <div className="relative mt-12">
-              <div aria-hidden className="step-line absolute left-[8%] right-[8%] top-1/2 hidden h-px bg-primary/50 md:block" />
+              <div aria-hidden className="step-line absolute left-[8%] right-[8%] top-1/2 hidden h-px border-t border-dashed border-primary/50 md:block" />
               <ol className="reveal-stagger relative grid gap-6 md:grid-cols-3">
               {steps.map((s, i) => (
-                <li key={s.title} className="stock flex flex-col gap-3 p-6">
-                  <span className="pop stat-value inline-block w-fit text-4xl text-primary" aria-hidden>
-                    {i + 1}
+                <li key={s.title} className="surface surface-hover relative flex flex-col gap-3 p-7">
+                  <span className="absolute right-6 top-5 stat-value text-5xl text-primary/15" aria-hidden>
+                    0{i + 1}
                   </span>
+                  {(() => {
+                    const Icon = stepIcons[i]!;
+                    return (
+                      <span className="pop icon-tile size-12" aria-hidden>
+                        <Icon className="size-5" />
+                      </span>
+                    );
+                  })()}
                   <h3 className="text-lg font-bold tracking-tight">{s.title}</h3>
                   <p className="text-base text-muted-foreground">{s.body}</p>
                 </li>
@@ -130,17 +208,19 @@ export default function Landing() {
               Each question sits beside its source page with a confidence mark. A paper with an open flag or a missing answer key cannot be approved.
             </p>
           </div>
-          <figure className="reveal-tilt stock-tex p-2 sm:p-3">
+          <figure className="reveal-tilt showcase-window overflow-hidden rounded-2xl">
+            <BrowserBar />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/landing/review.png" width={1440} height={900} alt="The paper review editor: the source page on the left, the extracted question and its flags on the right" className="w-full rounded-md" />
+            <img src="/landing/review.png" width={1440} height={900} alt="The paper review editor: the source page on the left, the extracted question and its flags on the right" className="w-full" />
           </figure>
         </section>
 
         {/* Exam screen */}
         <section className="wrap grid items-center gap-10 pb-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14 lg:pb-28">
-          <figure className="reveal-tilt stock-tex order-last p-2 sm:p-3 lg:order-first">
+          <figure className="reveal-tilt showcase-window order-last overflow-hidden rounded-2xl lg:order-first">
+            <BrowserBar />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/landing/exam.png" width={1440} height={900} alt="The live exam screen with the question, the answer options and the question palette" className="w-full rounded-md" />
+            <img src="/landing/exam.png" width={1440} height={900} alt="The live exam screen with the question, the answer options and the question palette" className="w-full" />
           </figure>
           <div className="reveal">
             <Eyebrow>Exam screen</Eyebrow>
@@ -157,7 +237,7 @@ export default function Landing() {
         </section>
 
         {/* Features */}
-        <section id="features" aria-labelledby="features-title" className="scroll-mt-20 border-y border-border bg-muted/60">
+        <section id="features" aria-labelledby="features-title" className="scroll-mt-20 border-y border-border bg-card/40">
           <div className="wrap py-20 lg:py-28">
             <div className="reveal">
               <Eyebrow>After the test</Eyebrow>
@@ -167,8 +247,8 @@ export default function Landing() {
               {features.map((f) => {
                 const Icon = featureIcons[f.icon];
                 return (
-                  <li key={f.title} className="stock lift flex flex-col gap-3 p-6">
-                    <span className="pop grid size-11 place-items-center rounded-lg bg-accent text-accent-foreground" aria-hidden>
+                  <li key={f.title} className="surface surface-hover flex flex-col gap-3 p-7">
+                    <span className="pop icon-tile size-12" aria-hidden>
                       <Icon className="size-5" />
                     </span>
                     <h3 className="text-lg font-bold tracking-tight">{f.title}</h3>
@@ -196,7 +276,7 @@ export default function Landing() {
         <section className="board">
           <div className="wrap grid items-start gap-10 py-20 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-14 lg:py-28">
             <div className="reveal">
-              <Eyebrow className="text-sidebar-muted">Security</Eyebrow>
+              <Eyebrow className="text-sidebar-primary!">Security</Eyebrow>
               <h2 className="reveal-title section-title mt-3 max-w-[16ch]">Every institute is sealed off.</h2>
               <dl className="reveal-slide mt-8 divide-y divide-sidebar-border border-y border-sidebar-border">
                 {sealed.map(([t, b]) => (
@@ -207,7 +287,7 @@ export default function Landing() {
                 ))}
               </dl>
             </div>
-            <div className="reveal-right stock-tex rotate-[1.2deg] p-6 sm:p-8">
+            <div className="reveal-right surface p-7 text-foreground sm:p-9">
               <h3 className="text-2xl font-semibold tracking-tight">{IS_DEMO ? "See it with a real institute’s data." : "Run your first mock this week."}</h3>
               <p className="mt-3 text-base text-muted-foreground">
                 {IS_DEMO ? "Demo Academy has 25 students, three weeks of attendance and graded results. Log in as any role in one click." : "Register your institute. The platform team approves it and you are in."}
@@ -230,17 +310,17 @@ export default function Landing() {
           </div>
 
           <div className="mt-14 grid items-center gap-10 lg:mt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
-            <figure className="reveal-left stock-tex mx-auto w-full max-w-[19rem] -rotate-[1.5deg] sm:max-w-sm p-3 pb-5 lg:mx-0">
+            <figure className="reveal-left surface mx-auto w-full max-w-[19rem] p-3 pb-5 sm:max-w-sm lg:mx-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={founder.photo} alt={founder.photoAlt} width={896} height={1195} loading="lazy" className="aspect-[4/5] w-full rounded-md object-cover object-[50%_30%]" />
+              <img src={founder.photo} alt={founder.photoAlt} width={896} height={1195} loading="lazy" className="aspect-[4/5] w-full rounded-xl object-cover object-[50%_30%]" />
               <figcaption className="mt-4 px-1">
                 <span className="block font-display text-xl font-bold tracking-tight">{founder.name}</span>
-                <span className="pressed mt-0.5 block text-sm">{founder.role}</span>
+                <span className="mt-1 inline-block rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold text-accent-foreground">{founder.role}</span>
                 <span className="mt-2 block text-sm text-muted-foreground">{founder.note}</span>
               </figcaption>
             </figure>
 
-            <article aria-labelledby="note-title" className="reveal-right stock-tex relative p-8 sm:p-12">
+            <article aria-labelledby="note-title" className="reveal-right surface relative overflow-hidden p-8 sm:p-12">
               <span aria-hidden className="quote-pop pointer-events-none absolute right-8 top-3 font-display text-[7rem] leading-none text-primary/20">
                 “
               </span>
@@ -262,7 +342,7 @@ export default function Landing() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" aria-labelledby="faq-title" className="scroll-mt-20 border-y border-border bg-muted/60">
+        <section id="faq" aria-labelledby="faq-title" className="scroll-mt-20 border-y border-border bg-card/40">
           <div className="wrap grid items-start gap-10 py-20 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14 lg:py-24">
             <div className="reveal">
               <Eyebrow>Questions</Eyebrow>
@@ -271,7 +351,7 @@ export default function Landing() {
                 Something else on your mind? <a href="#contact" className="text-link underline underline-offset-4">Get in touch</a>.
               </p>
             </div>
-            <div className="reveal-slide stock divide-y divide-border">
+            <div className="reveal-slide surface divide-y divide-border">
               {faqs.map((f) => (
                 <details key={f.q} className="group px-6 py-1">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold [&::-webkit-details-marker]:hidden">
@@ -287,7 +367,7 @@ export default function Landing() {
 
         {/* Contact: details on the left, the enquiry form on the right, one sheet */}
         <section id="contact" aria-labelledby="contact-title" className="wrap scroll-mt-20 py-20 lg:py-28">
-          <div className="reveal stock grid gap-12 p-6 sm:p-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:p-12">
+          <div className="reveal surface grid gap-12 p-6 sm:p-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:p-12">
             <div>
               <Eyebrow>Contact</Eyebrow>
               <h2 id="contact-title" className="reveal-title section-title mt-3 max-w-[14ch]">Contact information</h2>
@@ -300,7 +380,7 @@ export default function Landing() {
                   { icon: Clock, label: "Hours", value: contact.hours },
                 ].map(({ icon: Icon, label, value, href }) => (
                   <li key={label} className="flex items-center gap-4">
-                    <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-accent text-accent-foreground" aria-hidden>
+                    <span className="icon-tile size-11 shrink-0" aria-hidden>
                       <Icon className="size-5" />
                     </span>
                     <span className="min-w-0">

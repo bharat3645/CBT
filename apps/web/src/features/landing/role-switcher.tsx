@@ -50,7 +50,7 @@ export function RoleSwitcher() {
           </button>
         ))}
       </div>
-      <div id="role-panel" role="tabpanel" aria-labelledby={`tab-${active}`} className="stock-tex mt-6 p-6 sm:p-8">
+      <div id="role-panel" role="tabpanel" aria-labelledby={`tab-${active}`} className="surface mt-6 p-6 sm:p-8">
         <h3 className="text-2xl font-semibold tracking-tight">{role.lead}</h3>
         <ul className="mt-5 divide-y divide-border border-y border-border">
           {role.lines.map((l) => (

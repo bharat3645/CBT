@@ -7,7 +7,8 @@ import { Button, Input, Label } from "@cbt/ui";
 import { signIn } from "@/lib/auth-client";
 import { api, ApiError } from "@/lib/api-client";
 import { errorText } from "@/components/ui-kit";
-import { PaperDesk, Wordmark } from "@/components/stationery";
+import { Wordmark } from "@/components/stationery";
+import { ProductShowcase } from "@/components/product-showcase";
 import { IS_DEMO } from "@/lib/demo/flag";
 import { DEMO_PASSWORD, DEMO_USERS } from "@/lib/demo/accounts";
 
@@ -94,7 +95,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       <aside className="hidden flex-col justify-between bg-muted p-10 lg:flex">
         <Wordmark />
         <div>
-          <PaperDesk withNote={false} className="shadow-[var(--edge-stock)]" />
+          <ProductShowcase compact />
           <h2 className="mt-8 max-w-[16ch] text-3xl font-semibold tracking-tight">Run exam prep like the real exam.</h2>
           <p className="mt-2 max-w-[40ch] text-base text-muted-foreground">Papers become timed tests, and every result arrives with a rank and the topics to revise.</p>
         </div>
