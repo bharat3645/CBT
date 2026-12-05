@@ -147,7 +147,7 @@ export const contact = {
   phone: "+91 93712 76111",
   /** Digits only, with country code, for the wa.me link. Leave empty to hide WhatsApp. */
   whatsapp: "",
-  city: "[City, India]",
+  city: "Nagpur, Maharashtra, India",
   hours: "Monday to Saturday, 10:00 to 19:00 IST",
 };
 
