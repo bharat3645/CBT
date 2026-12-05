@@ -1,0 +1,21 @@
+/* Product mockup (landing hero and sign-in). Moving parts animate translate / opacity only; no backdrop blur. */
+.showcase-window {
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 4px oklch(var(--shade) / 0.06), 0 40px 80px -36px oklch(var(--shade) / 0.55);
+}
+.showcase-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 4px oklch(var(--shade) / 0.08), 0 28px 60px -24px oklch(var(--shade) / 0.55);
+}
+@keyframes showcase-drift { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes showcase-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes showcase-ring { from { stroke-dasharray: 0 100; } }
+@media (prefers-reduced-motion: no-preference) {
+  .drift { animation: showcase-drift 7s ease-in-out infinite; }
+  .drift-2 { animation-duration: 8.5s; animation-delay: -2s; }
+  .drift-3 { animation-duration: 9.5s; animation-delay: -4s; }
+  .pulse-dot { animation: showcase-pulse 1.8s ease-in-out infinite; }
+  .ring-draw { animation: showcase-ring 1.2s var(--ease-out) 400ms backwards; }
+}

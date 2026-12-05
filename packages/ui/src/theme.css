@@ -34,7 +34,6 @@
   --color-paid: var(--paid);
   --color-destructive: var(--destructive);
   --color-success: var(--success);
-  --color-desk: var(--desk);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-muted: var(--sidebar-muted);
@@ -64,7 +63,6 @@
   --border: #dccaa6;
   --input: #b9a07f;
   --ring: #9a5f4a;
-  --desk: #ece0c4;
   /* clay is the primary action; a golden cream is the one highlight */
   --primary: #9a5f4a;
   --primary-foreground: #fff8ee;
@@ -102,7 +100,6 @@
   --glint-hover: oklch(100% 0 0 / 0.16);
   --ink-hover: #8d5643;
   --tex-cotton: url("/tex/cotton.svg");
-  --tex-desk: url("/tex/felt.svg");
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-micro: 120ms;
@@ -167,10 +164,6 @@ p {
     box-shadow: var(--edge-stock), var(--cast-stock);
     border-radius: var(--radius-lg);
     color: var(--print);
-  }
-  .desk {
-    background-color: var(--desk);
-    background-image: radial-gradient(90% 120% at 0% 30%, var(--card), transparent 62%), var(--tex-desk);
   }
   .board {
     background-color: var(--sidebar);
@@ -245,15 +238,6 @@ p {
   --chart-3: #e6d6b4;
   --chart-good: oklch(55% 0.1 140);
   --chart-bad: oklch(56% 0.15 32);
-}
-
-/* The stamp lands once: transform and opacity only, and the finished state is the default (no script needed). */
-@keyframes stamp-in {
-  from { opacity: 0; transform: scale(1.5); }
-  to { opacity: 0.92; transform: scale(1); }
-}
-.stamp-in {
-  animation: stamp-in var(--dur-long) var(--ease-out) 700ms backwards;
 }
 
 @layer components {

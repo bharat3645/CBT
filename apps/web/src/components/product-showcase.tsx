@@ -1,4 +1,5 @@
 import * as React from "react";
+import "./product-showcase.css";
 
 /**
  * The product shown off on the landing hero and the sign-in page: a live exam window with a result card floating over it.

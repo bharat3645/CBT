@@ -1,0 +1,262 @@
+/*
+ * Landing page styles. Imported only by the landing route, so app screens never download them.
+ *
+ * Performance rules for everything below:
+ *  - Infinite animations move transform / opacity / translate only, so they run on the compositor without repaint.
+ *  - No blur filters or backdrop-filters on anything that moves.
+ *  - Content is fully visible at rest; motion is progressive (scroll-driven effects sit behind @supports) and is
+ *    switched off entirely under prefers-reduced-motion.
+ */
+
+/* ---------- page shell ---------- */
+html:has(.landing) { scroll-behavior: smooth; }
+
+.landing { position: relative; isolation: isolate; }
+/* A faint diagonal wash, clay to gold. A fixed layer behind the page instead of background-attachment: fixed,
+ * which would repaint on every scroll. */
+.landing::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    135deg,
+    var(--background) 0%,
+    color-mix(in oklab, var(--primary) 12%, var(--background)) 28%,
+    var(--background) 50%,
+    color-mix(in oklab, var(--sidebar-primary) 55%, var(--background)) 74%,
+    var(--background) 100%
+  );
+}
+
+/* ---------- surfaces ---------- */
+.surface {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 oklch(var(--lit) / 0.8), 0 1px 2px oklch(var(--shade) / 0.06), 0 24px 48px -28px oklch(var(--shade) / 0.35);
+}
+.surface-hover { transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.surface-hover:hover { transform: translateY(-3px); border-color: color-mix(in oklab, var(--primary) 45%, var(--border)); }
+
+.icon-tile {
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: var(--primary-foreground);
+  background: linear-gradient(140deg, var(--primary), color-mix(in oklab, var(--primary) 60%, var(--sidebar)));
+  box-shadow: inset 0 1px 0 var(--glint), 0 10px 20px -12px oklch(var(--shade) / 0.6);
+}
+
+.text-clay {
+  background: linear-gradient(100deg, var(--primary) 10%, var(--chart-2) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- header: a full-width bar that lifts into a floating pill once you scroll ---------- */
+.float-header { transition: padding var(--dur-long) var(--ease-out); }
+.float-header-bar {
+  border: 1px solid transparent;
+  border-bottom-color: var(--border);
+  background: color-mix(in oklab, var(--background) 92%, transparent);
+  transition: max-width var(--dur-long) var(--ease-out), border-radius var(--dur-long) var(--ease-out),
+    box-shadow var(--dur-long) var(--ease-out), background-color var(--dur-long) var(--ease-out);
+}
+/* the header itself never moves, so a backdrop blur here costs nothing while scrolling content beneath */
+@supports (backdrop-filter: blur(1px)) {
+  .float-header-bar { backdrop-filter: blur(12px) saturate(1.2); }
+}
+.float-header[data-scrolled="true"] { padding: 12px 12px 0; }
+.float-header[data-scrolled="true"] .float-header-bar {
+  max-width: 1100px;
+  border-radius: 999px;
+  border-color: var(--border);
+  background: color-mix(in oklab, var(--card) 85%, transparent);
+  box-shadow: inset 0 1px 0 oklch(var(--lit) / 0.8), 0 18px 40px -20px oklch(var(--shade) / 0.45);
+}
+.nav-glow {
+  background: color-mix(in oklab, var(--primary) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--primary) 22%, transparent);
+  transition: transform 280ms var(--ease-out), width 280ms var(--ease-out), opacity 200ms ease;
+}
+.nav-link { color: var(--muted-foreground); transition: color 200ms ease, transform 250ms var(--ease-out); }
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 30% 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transition: transform 250ms var(--ease-out);
+}
+.nav-link:hover, .nav-link:focus-visible { color: var(--foreground); transform: translateY(-2px); }
+.nav-link:hover::after, .nav-link:focus-visible::after { transform: scaleX(1); }
+.nav-cta { transition: transform 250ms var(--ease-out); }
+.nav-cta:hover { transform: translateY(-2px); }
+
+/* ---------- hero ---------- */
+.hero-bg {
+  background:
+    radial-gradient(55% 60% at 88% 18%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 70%),
+    radial-gradient(45% 55% at 4% 96%, color-mix(in oklab, var(--sidebar-primary) 55%, transparent), transparent 70%);
+}
+.dot-grid {
+  background-image: radial-gradient(oklch(var(--shade) / 0.16) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 75%);
+}
+/* The diagonal light: a soft gradient band drawn once, then slid with transform. The gradient's own soft stops do
+ * the job a blur filter used to, at no cost per frame. */
+.hero-sweep {
+  position: absolute;
+  inset: -50% -30%;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    transparent 34%,
+    color-mix(in oklab, var(--primary) 18%, transparent) 42%,
+    color-mix(in oklab, var(--sidebar-primary) 85%, transparent) 49%,
+    color-mix(in oklab, var(--chart-2) 22%, transparent) 56%,
+    transparent 64%
+  );
+}
+.hero-sweep-streak {
+  background: linear-gradient(
+    120deg,
+    transparent 47%,
+    color-mix(in oklab, #fff8ee 55%, transparent) 49.6%,
+    color-mix(in oklab, var(--primary) 22%, transparent) 50.6%,
+    transparent 53%
+  );
+}
+
+/* ---------- capability ticker ---------- */
+.ticker { mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent); }
+.ticker-track { display: flex; width: max-content; gap: 12px; }
+
+/* ---------- flow (how it works) ---------- */
+.flow-track { background-image: linear-gradient(var(--input) 50%, transparent 50%); background-size: 2px 8px; }
+@media (min-width: 1024px) {
+  .flow-track { background-image: linear-gradient(90deg, var(--input) 50%, transparent 50%); background-size: 8px 2px; }
+}
+.flow-run { position: absolute; inset: 0; opacity: 0; }
+.flow-comet {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 7rem;
+  height: 4px;
+  border-radius: 999px;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--primary) 70%, transparent) 75%, var(--primary));
+}
+.flow-comet::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: -3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--primary);
+  box-shadow: 0 0 0 5px color-mix(in oklab, var(--primary) 18%, transparent);
+}
+.flow-node { position: relative; z-index: 1; box-shadow: 0 0 0 6px var(--background), 0 12px 24px -14px oklch(var(--shade) / 0.6); }
+.flow-node::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 2px solid var(--primary);
+  opacity: 0;
+}
+
+/* ---------- one-time and looping motion (all switched off for reduced motion) ---------- */
+@keyframes landing-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+/* The headline and lead are the page's largest paint: they glide up but never start transparent, so the browser
+ * counts them as painted on the first frame (a fade from 0 would hold Largest Contentful Paint back by seconds). */
+@keyframes landing-glide { from { transform: translateY(14px); } to { transform: none; } }
+@keyframes hero-sweep { from { transform: translate3d(-14%, -8%, 0); } to { transform: translate3d(14%, 8%, 0); } }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@keyframes flow-run { 0% { transform: translateX(0); opacity: 0; } 4% { opacity: 1; } 75% { transform: translateX(100%); opacity: 1; } 80%, 100% { transform: translateX(100%); opacity: 0; } }
+@keyframes flow-lit { 0% { opacity: 0; transform: scale(0.85); } 4% { opacity: 1; transform: scale(1); } 22%, 100% { opacity: 0; transform: scale(1.35); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-intro > * { animation: landing-rise 700ms var(--ease-out) backwards; }
+  .landing-intro > :nth-child(2) { animation-delay: 90ms; }
+  .landing-intro > :nth-child(3) { animation-delay: 180ms; }
+  .landing-intro > :nth-child(4) { animation-delay: 270ms; }
+  .landing-intro > :nth-child(5) { animation-delay: 360ms; }
+  .landing-intro > :is(h1, .lead) { animation-name: landing-glide; }
+  .landing-desk { animation: landing-rise 900ms var(--ease-out) 150ms backwards; }
+  .hero-sweep { will-change: transform; animation: hero-sweep 16s ease-in-out infinite alternate; }
+  .hero-sweep-streak { animation-duration: 23s; animation-direction: alternate-reverse; }
+  .ticker-track { animation: ticker 40s linear infinite; }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+  .flow-run { animation: flow-run linear infinite; }
+  .flow-node::after { animation: flow-lit ease-out infinite; animation-delay: inherit; animation-duration: inherit; }
+}
+
+/* ---------- scroll-driven reveals (browsers without them simply show the content) ---------- */
+@keyframes landing-reveal { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
+@keyframes landing-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes landing-from-left { from { opacity: 0; transform: translateX(-72px) rotate(-6deg); } to { opacity: 1; transform: none; } }
+@keyframes landing-from-right { from { opacity: 0; transform: translateX(72px); } to { opacity: 1; transform: none; } }
+/* opacity + transform only, so the scroll-linked title reveal stays on the compositor */
+@keyframes landing-title { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes landing-tilt { from { opacity: 0.3; transform: perspective(1200px) rotateX(18deg) scale(0.92); } to { opacity: 1; transform: none; } }
+@keyframes landing-pop { 0% { opacity: 0; transform: scale(0.4) rotate(-14deg); } 70% { opacity: 1; transform: scale(1.08) rotate(3deg); } 100% { opacity: 1; transform: none; } }
+@keyframes landing-hero-out { to { opacity: 0.15; transform: translateY(-60px); } }
+@keyframes landing-desk-out { to { transform: translateY(-110px) scale(0.97); } }
+@keyframes landing-slide { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+
+.scroll-progress { display: none; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: landing-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    .reveal-stagger > * { animation: landing-reveal linear backwards; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    .reveal-stagger > :nth-child(3n + 2) { animation-range: entry 8% entry 68%; }
+    .reveal-stagger > :nth-child(3n + 3) { animation-range: entry 16% entry 76%; }
+    .reveal-title { animation: landing-title linear both; animation-timeline: view(); animation-range: entry 10% cover 32%; }
+    .reveal-left { animation: landing-from-left linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+    .reveal-right { animation: landing-from-right linear both; animation-timeline: view(); animation-range: entry 5% cover 42%; }
+    .reveal-tilt { animation: landing-tilt linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    .pop, .quote-pop { animation: landing-pop linear both; animation-timeline: view(); animation-range: entry 20% cover 35%; }
+    .reveal-slide > * { animation: landing-slide linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    .reveal-slide > :nth-child(2) { animation-range: entry 6% entry 76%; }
+    .reveal-slide > :nth-child(3) { animation-range: entry 12% entry 82%; }
+    .reveal-slide > :nth-child(n + 4) { animation-range: entry 18% entry 88%; }
+    .hero-out { animation: landing-hero-out linear both; animation-timeline: scroll(root); animation-range: 0 640px; }
+    .desk-out { animation: landing-desk-out linear both; animation-timeline: scroll(root); animation-range: 0 900px; }
+    .scroll-progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 50;
+      height: 3px;
+      transform-origin: 0 50%;
+      background: var(--primary);
+      animation: landing-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* ---------- pilot offer bar: a faint light runs across it once in a while ---------- */
+.pilot-banner { overflow: hidden; }
+.pilot-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent, color-mix(in oklab, var(--sidebar-primary) 22%, transparent), transparent);
+  transform: translateX(-100%);
+}
+@keyframes pilot-shine { 0%, 70% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+@media (prefers-reduced-motion: no-preference) {
+  .pilot-banner::before { animation: pilot-shine 7s ease-in-out infinite; }
+}

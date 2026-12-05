@@ -6,23 +6,73 @@
 
 export type Founder = { name: string; role: string; photo: string; photoAlt: string; note: string };
 
-/** Exam patterns the CBT engine ships as presets (packages/contracts/src/exams.ts). */
-export const examPatterns = ["NTA-style: JEE Main and NEET pattern, +4 / −1", "Private-university MCQ", "Practice sets by topic"];
+/** Navigation anchors on the landing page. */
+export const navLinks = [
+  ["#how-it-works", "How it works"],
+  ["#features", "Features"],
+  ["#team", "Team"],
+  ["#faq", "FAQ"],
+  ["#contact", "Contact"],
+] as const;
 
-export const steps = [
-  {
-    title: "Upload the paper",
-    body: "Drop in the Word or PDF question paper you already have. It is virus-scanned and split into questions, options and answer keys.",
-  },
-  {
-    title: "Review and publish",
-    body: "Check each question beside its source page, fix anything flagged, then set the marking and assign the test to your batches.",
-  },
-  {
-    title: "Results follow on their own",
-    body: "Students sit a timed test on an exam-style screen. Scores, ranks, topic analysis and PDF reports arrive automatically, and parents are told.",
-  },
+export const heroPoints = ["No installs for students", "Autosaves offline", "Results the same day"];
+
+export const facts = [
+  ["+4 / −1", "NTA-style marking built in"],
+  ["3", "Exam patterns as presets"],
+  ["5-state", "Question palette, like the real exam"],
+  ["4 roles", "Admin, teacher, student, parent"],
+] as const;
+
+export const tickerItems = [
+  "NTA-style +4 / −1 marking", "Server-run timer", "Offline autosave", "Strict full-screen mode", "Word and PDF import",
+  "Ranks and percentiles", "PDF result reports", "Parent alerts", "Attendance", "Teacher feedback",
+  "Practice by topic", "Syllabus tracking", "Row-level security", "Insert-only audit log",
 ];
+
+/** The flow on the landing page: three things people do, then the result that follows on its own. */
+export const flow = [
+  {
+    icon: "upload",
+    title: "Upload the paper",
+    body: "Drop in the Word or PDF paper you already use.",
+    points: ["Virus-scanned on arrival", "Split into questions and options", "Answer keys picked up"],
+  },
+  {
+    icon: "review",
+    title: "Review and publish",
+    body: "Check each question beside its source page.",
+    points: ["Unsure extractions are flagged", "Marking set: +4 / −1 or your own", "Assigned to your batches"],
+  },
+  {
+    icon: "exam",
+    title: "Students sit the test",
+    body: "A full-screen exam that behaves like the real one.",
+    points: ["Timer runs on the server", "Answers autosave offline", "Submitted on time, every time"],
+  },
+] as const;
+
+export const flowOutcome = {
+  title: "Results the same day",
+  body: "Graded, ranked and delivered without a spreadsheet.",
+  audiences: [
+    ["Students", "Score, rank and weak topics"],
+    ["Parents", "Report and an alert"],
+    ["Teachers", "Batch-wide analysis"],
+  ],
+} as const;
+
+export const examFacts = [
+  ["Server timer", "The clock lives on the server, so a refresh or a second tab cannot buy time."],
+  ["Autosave offline", "Answers queue in the browser and sync the moment the connection returns."],
+  ["Strict mode", "Leaving full screen is logged as an incident the teacher can review."],
+] as const;
+
+export const sealed = [
+  ["Row-level security", "Every tenant table is filtered by the database itself, not by application code."],
+  ["Insert-only audit log", "Changes are recorded by triggers that nobody can edit or delete."],
+  ["Attacked in every build", "A test calls every endpoint as another institute and expects to be refused."],
+] as const;
 
 export const features = [
   { icon: "trophy", title: "Ranks and percentiles", body: "Test and batch ranks with percentiles the moment results are released." },
@@ -99,4 +149,15 @@ export const contact = {
   whatsapp: "",
   city: "[City, India]",
   hours: "Monday to Saturday, 10:00 to 19:00 IST",
+};
+
+/**
+ * The thin offer bar above the header. Keep it to the pilot terms you actually offer (for example add "free" or a
+ * duration here only once that is decided). Set `show: false` to hide it.
+ */
+export const pilotOffer = {
+  show: true,
+  label: "Pilot",
+  text: "Try Sankaalp with your own batches. Tell us about your exams and we will set up the pilot with you.",
+  cta: "Book a pilot",
 };
