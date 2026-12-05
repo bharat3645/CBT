@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CircleCheck, Sparkles } from "lucide-react";
+import { ArrowRight, CircleCheck, PlayCircle, Sparkles } from "lucide-react";
 import { Button } from "@cbt/ui";
 import { ProductShowcase } from "@/components/product-showcase";
 import { facts, heroPoints, tickerItems } from "./site-content";
@@ -7,7 +7,7 @@ import { facts, heroPoints, tickerItems } from "./site-content";
 type Cta = { href: string; label: string };
 
 /** Hero: headline and actions beside the product mockup, under a slow diagonal light, then the facts strip. */
-export function Hero({ primary }: { primary: Cta }) {
+export function Hero({ primary, secondary }: { primary: Cta; secondary: Cta }) {
   return (
     <section className="hero-bg relative overflow-hidden">
       <div aria-hidden className="hero-sweep" />
@@ -34,7 +34,10 @@ export function Hero({ primary }: { primary: Cta }) {
                 </Link>
               </Button>
               <Button size="lg" variant="outline" asChild>
-                <a href="#contact">Book a pilot</a>
+                <Link href={secondary.href}>
+                  {secondary.href === "#contact" ? null : <PlayCircle aria-hidden className="size-4" />}
+                  {secondary.label}
+                </Link>
               </Button>
             </div>
             <ul aria-label="Highlights" className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-muted-foreground">

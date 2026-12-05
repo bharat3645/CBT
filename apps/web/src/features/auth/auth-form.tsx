@@ -9,11 +9,9 @@ import { api, ApiError } from "@/lib/api-client";
 import { errorText } from "@/components/ui-kit";
 import { Wordmark } from "@/components/stationery";
 import { ProductShowcase } from "@/components/product-showcase";
-import { IS_DEMO } from "@/lib/demo/flag";
+import { IS_DEMO, SHOW_DEMO_LOGINS } from "@/lib/demo/flag";
 import { DEMO_PASSWORD, DEMO_USERS } from "@/lib/demo/accounts";
 
-/** Local dev installs can show the one-click demo accounts too (the seed creates them). */
-const SHOW_DEMO_LOGINS = process.env.NEXT_PUBLIC_SHOW_DEMO_LOGINS === "1";
 const homeFor: Record<string, string> = { super_admin: "/superadmin", institute_admin: "/admin", admin: "/admin", teacher: "/teacher", student: "/student", parent: "/parent" };
 
 export function AuthForm({ mode }: { mode: "login" | "signup" }) {

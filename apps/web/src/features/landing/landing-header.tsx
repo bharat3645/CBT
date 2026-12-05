@@ -6,6 +6,7 @@ import { Button } from "@cbt/ui";
 import { Wordmark } from "@/components/stationery";
 
 type NavLink = readonly [href: string, label: string];
+type Cta = { href: string; label: string };
 
 /**
  * Landing header. At the top it spans the page; once you scroll it lifts off into a floating pill.
@@ -14,7 +15,7 @@ type NavLink = readonly [href: string, label: string];
  * The scrolled state comes from an IntersectionObserver on a sentinel at the top of the page, so nothing runs per
  * scroll event; the highlight moves with transform, so it never triggers layout.
  */
-export function LandingHeader({ links, cta }: { links: readonly NavLink[]; cta: { href: string; label: string } }) {
+export function LandingHeader({ links, cta, demo }: { links: readonly NavLink[]; cta: Cta; demo?: Cta }) {
   const [scrolled, setScrolled] = React.useState(false);
   const [glow, setGlow] = React.useState<{ x: number; width: number } | null>(null);
   const sentinel = React.useRef<HTMLDivElement>(null);
@@ -56,6 +57,11 @@ export function LandingHeader({ links, cta }: { links: readonly NavLink[]; cta: 
             <Button variant="ghost" asChild>
               <Link href="/login">Log in</Link>
             </Button>
+            {demo && (
+              <Button variant="outline" asChild className="nav-cta hidden sm:inline-flex">
+                <Link href={demo.href}>{demo.label}</Link>
+              </Button>
+            )}
             <Button asChild className="nav-cta">
               <Link href={cta.href}>{cta.label}</Link>
             </Button>
