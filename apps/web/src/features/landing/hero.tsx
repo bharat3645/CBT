@@ -20,7 +20,7 @@ export function Hero({ primary, secondary }: { primary: Cta; secondary: Cta }) {
               Built for JEE, NEET and university entrance prep
             </p>
             <h1 className="display mt-6 max-w-[11ch]">
-              Paper in. <span className="text-clay">Ranks out.</span>
+              Paper in. Ranks out.
             </h1>
             <p className="lead mt-6 max-w-[36ch] text-muted-foreground">
               Sankaalp turns your question paper into a timed online test, then delivers scores, ranks and reports to students and parents.
