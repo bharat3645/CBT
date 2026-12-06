@@ -6,12 +6,10 @@ import { facts, heroPoints, tickerItems } from "./site-content";
 
 type Cta = { href: string; label: string };
 
-/** Hero: headline and actions beside the product mockup, under a slow diagonal light, then the facts strip. */
+/** Hero: headline and actions beside the product mockup, then the facts strip. */
 export function Hero({ primary, secondary }: { primary: Cta; secondary: Cta }) {
   return (
     <section className="hero-bg relative overflow-hidden">
-      <div aria-hidden className="hero-sweep" />
-      <div aria-hidden className="hero-sweep hero-sweep-streak" />
       <div aria-hidden className="dot-grid pointer-events-none absolute inset-0" />
 
       <div className="wrap relative grid items-center gap-14 pb-16 pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-10 lg:pb-24 lg:pt-20">

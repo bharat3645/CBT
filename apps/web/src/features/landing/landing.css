@@ -12,22 +12,6 @@
 html:has(.landing) { scroll-behavior: smooth; }
 
 .landing { position: relative; isolation: isolate; }
-/* A faint diagonal wash, clay to gold. A fixed layer behind the page instead of background-attachment: fixed,
- * which would repaint on every scroll. */
-.landing::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    135deg,
-    var(--background) 0%,
-    color-mix(in oklab, var(--primary) 12%, var(--background)) 28%,
-    var(--background) 50%,
-    color-mix(in oklab, var(--sidebar-primary) 55%, var(--background)) 74%,
-    var(--background) 100%
-  );
-}
 
 /* ---------- surfaces ---------- */
 .surface {
@@ -108,31 +92,6 @@ html:has(.landing) { scroll-behavior: smooth; }
   background-size: 22px 22px;
   mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 75%);
 }
-/* The diagonal light: a soft gradient band drawn once, then slid with transform. The gradient's own soft stops do
- * the job a blur filter used to, at no cost per frame. */
-.hero-sweep {
-  position: absolute;
-  inset: -50% -30%;
-  pointer-events: none;
-  background: linear-gradient(
-    120deg,
-    transparent 34%,
-    color-mix(in oklab, var(--primary) 18%, transparent) 42%,
-    color-mix(in oklab, var(--sidebar-primary) 85%, transparent) 49%,
-    color-mix(in oklab, var(--chart-2) 22%, transparent) 56%,
-    transparent 64%
-  );
-}
-.hero-sweep-streak {
-  background: linear-gradient(
-    120deg,
-    transparent 47%,
-    color-mix(in oklab, #fff8ee 55%, transparent) 49.6%,
-    color-mix(in oklab, var(--primary) 22%, transparent) 50.6%,
-    transparent 53%
-  );
-}
-
 /* ---------- capability ticker ---------- */
 .ticker { mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent); }
 .ticker-track { display: flex; width: max-content; gap: 12px; }
@@ -179,7 +138,6 @@ html:has(.landing) { scroll-behavior: smooth; }
 /* The headline and lead are the page's largest paint: they glide up but never start transparent, so the browser
  * counts them as painted on the first frame (a fade from 0 would hold Largest Contentful Paint back by seconds). */
 @keyframes landing-glide { from { transform: translateY(14px); } to { transform: none; } }
-@keyframes hero-sweep { from { transform: translate3d(-14%, -8%, 0); } to { transform: translate3d(14%, 8%, 0); } }
 @keyframes ticker { to { transform: translateX(-50%); } }
 @keyframes flow-run { 0% { transform: translateX(0); opacity: 0; } 4% { opacity: 1; } 75% { transform: translateX(100%); opacity: 1; } 80%, 100% { transform: translateX(100%); opacity: 0; } }
 @keyframes flow-lit { 0% { opacity: 0; transform: scale(0.85); } 4% { opacity: 1; transform: scale(1); } 22%, 100% { opacity: 0; transform: scale(1.35); } }
@@ -192,8 +150,6 @@ html:has(.landing) { scroll-behavior: smooth; }
   .landing-intro > :nth-child(5) { animation-delay: 360ms; }
   .landing-intro > :is(h1, .lead) { animation-name: landing-glide; }
   .landing-desk { animation: landing-rise 900ms var(--ease-out) 150ms backwards; }
-  .hero-sweep { will-change: transform; animation: hero-sweep 16s ease-in-out infinite alternate; }
-  .hero-sweep-streak { animation-duration: 23s; animation-direction: alternate-reverse; }
   .ticker-track { animation: ticker 40s linear infinite; }
   .ticker:hover .ticker-track { animation-play-state: paused; }
   .flow-run { animation: flow-run linear infinite; }
